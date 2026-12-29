@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Bayframe · 컨테이너 적재 계획</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/hangul.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="modulepreload" href="./model.js" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">작업 화면으로 이동</a>
+    <header class="topbar">
+      <div class="wrap top-row">
+        <button class="brand" data-action="library" aria-label="Bayframe 계획 보관함">
+          <img src="./mark.svg" width="30" height="30" alt="" />Bayframe
+        </button>
+        <nav id="nav" aria-label="작업 단계"></nav>
+        <div class="utility" id="utility"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <div class="heading" id="heading"></div>
+      <div id="notice"></div>
+      <div class="desk" id="desk">
+        <section class="space" aria-label="적재 배치도">
+          <div class="plot" id="plot">
+            <div class="plot-top" id="plotTop"></div>
+            <div class="scene" id="scene">
+              <canvas
+                id="cargo"
+                role="img"
+                aria-label="3D 적재도. 드래그나 방향키로 회전하고 더하기, 빼기 키로 확대하거나 축소할 수 있습니다."
+                tabindex="0"
+              ></canvas>
+              <svg id="measurements" aria-hidden="true"></svg>
+              <div class="drawing" id="drawing" hidden></div>
+              <p id="working" role="status">배치도 준비 중…</p>
+            </div>
+            <div id="overlay"></div>
+            <div id="plotTools"></div>
+            <div id="timeline"></div>
+          </div>
+          <div id="stats"></div>
+        </section>
+        <section class="panel" aria-labelledby="side-title" id="side"></section>
+      </div>
+      <section id="comparison" aria-label="운송비 비교" hidden></section>
+      <footer id="foot"></footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="alerts" class="alerts" aria-live="polite"></div>
+    <noscript>이 도구는 자바스크립트를 허용해야 사용할 수 있습니다.</noscript>
+  </body>
+</html>

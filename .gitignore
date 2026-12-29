@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.sqlite
+*.sqlite-*
+.DS_Store
+Thumbs.db

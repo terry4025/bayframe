@@ -1,0 +1,183 @@
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Hangul;
+  src: url('./fonts/hangul.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@page { size: A4 portrait; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  --ink: #182126;
+  --line: #c9d1d4;
+  --muted: #465862;
+  margin: 0;
+  color: var(--ink);
+  background: white;
+  font: 9pt/1.22 Inter, Hangul, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-variant-numeric: tabular-nums;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.sheet {
+  margin-inline: auto;
+  width: 186mm;
+  min-height: 272mm;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+}
+.sheet:last-child { break-after: auto; }
+header, .brand, .heading, .stats, h2, .sign, .notice {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 3.5mm;
+  padding-bottom: 2mm;
+  min-height: 10mm;
+  border-bottom: .6mm solid var(--ink);
+}
+header > span { margin-left: auto; font-size: 8.5pt; font-weight: 560; }
+header > b { padding-left: 3.5mm; border-left: .25mm solid var(--line); }
+.brand { gap: 1.5mm; font-weight: 800; font-size: 15pt; letter-spacing: -.06em; }
+.brand svg { width: 5.6mm; }
+.heading {
+  justify-content: space-between;
+  gap: 5mm;
+  min-height: 21mm;
+  padding-block: 3mm;
+}
+.heading > :first-child { min-width: 0; overflow-wrap: anywhere; }
+h1 { font-size: 16pt; line-height: 1.2; letter-spacing: -.04em; margin: 0; }
+.route { margin-top: 1.3mm; color: var(--muted); font-size: 10pt; }
+.identifier { flex-shrink: 0; font-weight: 540; font-size: 10pt; }
+.identifier b { margin-left: 1.4mm; font-size: 21pt; letter-spacing: -.048em; }
+
+.stats {
+  margin: 0;
+  padding-inline: 3.5mm;
+  min-height: 17mm;
+  gap: 4mm;
+  background: #f2f5f5;
+  border-block: .2mm solid var(--line);
+  justify-content: space-between;
+}
+.stats div { flex-shrink: 0; }
+.stats div:first-child { flex-shrink: 1; overflow-wrap: anywhere; }
+dt, small { font-size: 8pt; line-height: 1.25; color: var(--muted); font-weight: 500; }
+dd { font-size: 10pt; font-weight: 680; margin: 1mm 0 0; }
+.stats div:first-child dt { color: var(--ink); font-weight: 680; font-size: 10pt; }
+.stats div:first-child dd { white-space: nowrap; font-size: 8.5pt; font-weight: 500; }
+h2 {
+  justify-content: space-between;
+  min-height: 8.5mm;
+  padding-top: 1.5mm;
+  margin: 0;
+  font-size: 10.5pt;
+  letter-spacing: -.024em;
+}
+h2 small { letter-spacing: 0; }
+.plan { display: block; width: 100%; height: auto; }
+.plan text { paint-order: stroke; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 8.35pt;
+  line-height: 1.25;
+  text-align: center;
+  border-top: .37mm solid var(--ink);
+}
+.tick { width: 9mm; }
+.order { width: 11mm; }
+.level { width: 16mm; }
+.point { width: 35mm; }
+.dimensions { width: 38mm; }
+.weight { width: 18mm; }
+.reason { width: 41mm; }
+.reject .dimensions { width: 43mm; }
+.reject .weight { width: 23mm; }
+tr { break-inside: avoid; }
+th, td { white-space: nowrap; padding: 0; }
+th {
+  height: 8mm;
+  font-size: 8.1pt;
+  color: var(--muted);
+  font-weight: 630;
+  border-bottom: .24mm solid #818f96;
+}
+td { height: 11.25mm; padding-block: 1mm; border-bottom: .2mm solid var(--line); }
+td:last-child, th:last-child { text-align: right; padding-right: 1mm; }
+td b { font-size: 9.2pt; letter-spacing: -.01em; }
+.item {
+  position: relative;
+  white-space: normal;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding-inline: 4mm 1mm;
+}
+.item span {
+  position: absolute;
+  top: 50%;
+  left: 1mm;
+  height: 6mm;
+  margin-top: -3mm;
+  border-left: 1mm solid;
+}
+td small { display: block; margin-top: .55mm; }
+.check {
+  display: inline-block;
+  width: 4.3mm;
+  height: 4.3mm;
+  vertical-align: middle;
+  border: .28mm solid #586974;
+  border-radius: .65mm;
+}
+.check svg { display: block; width: 100%; }
+
+footer { margin-top: auto; }
+.sign { min-height: 11.25mm; gap: 6mm; }
+.sign b { margin-right: auto; }
+.sign span, .notice { font-size: 8pt; }
+.sign span::after {
+  content: '';
+  display: inline-block;
+  width: 32mm;
+  border-bottom: .2mm solid #7e8e95;
+  margin-left: 2mm;
+  vertical-align: -.7mm;
+}
+.notice {
+  justify-content: space-between;
+  min-height: 6.8mm;
+  border-top: .4mm solid var(--ink);
+  color: var(--muted);
+  letter-spacing: -.01em;
+}
+.notice b { color: var(--ink); font-size: 8.5pt; white-space: nowrap; }
+
+@media screen {
+  body { background: #ebeff0; padding: 6mm 0; min-width: 210mm; }
+  .sheet {
+    box-sizing: content-box;
+    padding: 11mm 12mm 14mm;
+    background: white;
+    box-shadow: 0 .8mm 3mm #1821261a;
+  }
+  .sheet + .sheet { margin-top: 6mm; }
+}
+
+/* Keep printed text searchable. Chromium otherwise converts variable fonts
+   and stroked SVG letters to individual Type 3 glyphs. */
+@media print {
+  body { font-family: Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+  .plan text { stroke: none; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "bayframe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "컨테이너를 고르고 화물을 배치해 QR로 검수하는 물류 웹앱",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "npx serve app",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}
